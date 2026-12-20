@@ -1,0 +1,57 @@
+ACCEPT n=499 minimum stretch >= sec(128*pi/499)
+roots=5250 direct=2424 split_nodes=137 depth=31
+cut_witnesses=14520931 label_batches=4318 closure_passes=3752
+no_triangulation=2397 distance_contradictions=566
+Split root 167 166 166, calls 257
+Split root 167 167 165, calls 17
+Split root 168 166 165, calls 3
+Producer: roots 5250, direct 2424, recursive calls 3100, max calls 257, rounds 4455, witnesses 14520931
+Identical regenerated proof b0d34576b234c1dd449700d3f381605374a5beb23ebb4dedbf58801b41cd9dae
+missing root REJECT check failed at source line 194, byte 4
+bad split REJECT check failed at source line 148, byte 12
+bad separator REJECT check failed at source line 138, byte 64
+false witness REJECT check failed at source line 139, byte 64
+truncated REJECT check failed at source line 28, byte -1
+Certified chord bounds, n=4, t=353553/250000, scale=1000000000000
+Certified chord bounds, n=4, t=176777/125000, scale=1000000000000
+exhaustive 4 2 triangulations OK
+Certified chord bounds, n=5, t=618033/500000, scale=1000000000000
+Certified chord bounds, n=5, t=123607/100000, scale=1000000000000
+exhaustive 5 5 triangulations OK
+Certified chord bounds, n=6, t=170753/125000, scale=1000000000000
+Certified chord bounds, n=6, t=341507/250000, scale=1000000000000
+exhaustive 6 14 triangulations OK
+Certified chord bounds, n=7, t=333781/250000, scale=1000000000000
+Certified chord bounds, n=7, t=166891/125000, scale=1000000000000
+exhaustive 7 42 triangulations OK
+Certified chord bounds, n=8, t=353553/250000, scale=1000000000000
+Certified chord bounds, n=8, t=176777/125000, scale=1000000000000
+exhaustive 8 132 triangulations OK
+Certified chord bounds, n=9, t=269459/200000, scale=1000000000000
+Certified chord bounds, n=9, t=1347299/1000000, scale=1000000000000
+exhaustive 9 429 triangulations OK
+Certified chord bounds, n=10, t=1396801/1000000, scale=1000000000000
+Certified chord bounds, n=10, t=279361/200000, scale=1000000000000
+exhaustive 10 1430 triangulations OK
+Certified chord bounds, n=11, t=1377029/1000000, scale=1000000000000
+Certified chord bounds, n=11, t=1377033/1000000, scale=1000000000000
+exhaustive 11 4862 triangulations OK
+explicit triangulations 693 passed crossing & size checks
+actual fan graph 5 ratio <= 1175570504586 / 951056516295 extreme pair 1 3
+actual fan graph 7 ratio <= 1301651217354 / 974927912181 extreme pair 1 4
+actual fan graph 17 ratio <= 1420363361390 / 995734176295 extreme pair 3 11
+actual fan graph 23 ratio <= 1427478760719 / 997668769190 extreme pair 2 13
+actual fan graph 84 ratio <= 1434200346076 / 993712209893 extreme pair 7 46
+actual fan graph 95 ratio <= 1435565749904 / 993309266353 extreme pair 4 48
+actual fan graph 173 ratio <= 1436031744803 / 993041751123 extreme pair 7 87
+actual fan graph 251 ratio <= 1435645593862 / 992939137209 extreme pair 14 130
+actual fan graph 499 ratio <= 1434765996429 / 992473512536 extreme pair 77 307
+actual fan graph 647 ratio <= 1443505673087 / 998936270046 extreme pair 110 424
+Continuous profile ACCEPT at 1.446100, rectangles 50432
+checked through n=50000
+checked through n=100000
+checked through n=150000
+checked through n=200000
+checked through n=250000
+checked through n=300000
+Discrete ACCEPT for 5..349999 at 1.446200, exceptions 304, rectangles 7516389414

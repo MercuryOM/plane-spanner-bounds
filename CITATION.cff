@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the relevant preprint and identify certificate release v1."
+title: "Plane spanner bounds and the six-site extremum"
+type: software
+authors:
+  - name: "MercuryOM"
+version: "1.0.0"
+date-released: 2026-12-20
+repository-code: "https://github.com/MercuryOM/plane-spanner-bounds"
+

@@ -1,0 +1,31 @@
+sites 4 sign assignments 8 types 2
++ (2, 2) patterns 0
+- (1, 1) patterns 0
+sites 5 sign assignments 62 types 3
+++++ (5, 34) patterns 0
+--++ (3, 6) patterns 0
+---- (2, 2) patterns 0
+sites 6 sign assignments 908 types 16
+++++++++++ (14, 160795) patterns 19
++++-++--++ (11, 3030) patterns 6
++--------+ (8, 8) patterns 0
+--++++++++ (10, 3741) patterns 18
+--+-++-+++ (8, 447) patterns 2
+---+++++++ (9, 3691) patterns 5
+---++++++- (6, 194) patterns 1
+---+--++-- (4, 24) patterns 0
+----++++++ (6, 155) patterns 0
+----++-+++ (7, 301) patterns 4
+-----+-+++ (8, 325) patterns 2
+-----+--++ (7, 199) patterns 0
+-------+++ (6, 39) patterns 0
+--------++ (5, 28) patterns 0
+---------+ (6, 19) patterns 0
+---------- (5, 21) patterns 0
+accepted excluded lists 18 dual leaves 482
+root bracket endpoints times 10^52 14197350895657635744900000000000000000000000000000000 14197350895657635745000000000000000000000000000000000
+Pbb, Pt upper times 10^52 -1615021007261933075747977914994834274530651388403424607 -1735206054468556035058639372145194832867491895626754977
+strictly positive weights, lower times 10^52 16165655281573342744362205026630985131336991277824
+last system leaves 4166
+dual leaves, local leaves, depth (4105, 61, 112)
+ACCEPT six-point certificate. See README.md for the geometric argument.

@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+\hypersetup{pdfauthor={MercuryOM},pdftitle={The worst-case dilation of six planar points},hidelinks}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The worst-case dilation of six planar points}\\[6pt]
+{\large A computer-assisted argument for the value and uniqueness}\\[8pt]
+MercuryOM \quad $\cdot$ \quad 20 December 2026 \quad $\cdot$ \quad Research preprint v1
+\end{center}
+
+\section*{1. A six-site extremum}
+For a finite set $S$ of distinct points, minimize over all connected plane straight-line graphs on exactly $S$. Edges have Euclidean length, have no site in their interiors and meet only at common endpoints. The quantity to minimize is the maximum, over distinct sites, of shortest-path length divided by direct distance. Denote the minimum by $d(S)$ and the supremum for $2\le |S|\le n$ by $D_n$. This is the plane-spanner problem of [1,2] restricted by cardinality.
+
+\textbf{Claim with executable certificates.} We obtain
+\[
+D_2=D_3=1,\qquad D_4=D_5=\sqrt 2,\qquad D_6=T,
+\]\[
+1.41973508956576357449<T<1.41973508956576357450 .
+\]
+Section 4 defines $T$ algebraically. Up to relabeling and similarities including reflection, there is a unique extremizer. It is a convex hexagon with two vertices at the foci of an ellipse through the other four. In particular the extremizer at six sites is not regular. No extrapolation to the maximum over unbounded sizes is intended.
+
+\begin{center}
+\includegraphics[width=.47\linewidth]{hexagon.pdf}\\
+The three demands $AD,BE,CF$ (red) already force the lower bound.\\
+The ellipse is dashed. The red segments are queries, not simultaneous roads.
+\end{center}
+The proof combines a geometric reduction, exact finite enumeration and an interval argument for the equality case. Source and certificate files accompany this note. This is an AI-assisted proof submission for scrutiny, without external peer review or full Lean verification.
+
+\newpage
+\section*{2. A finite reduction to eight paths}
+Write $r(p)$ for the ratio of polygonal path length to direct distance. For a strictly convex hexagon in cyclic order $A,B,C,D,E,F$, define
+\[
+ {\cal P}=\{ABD,ACD,AED,AFD,BAE,CDF,BCDE,CBAF\},
+ \qquad M=\min_{p\in{\cal P}}r(p).
+\]
+\textbf{Lower bound.} Suppose the three demands on page 1 can all be served with stretch strictly below $M$. Then $AD$ must be an edge. Otherwise a path has an intermediate site and compressing its two parts gives one of the first four paths. A route from $B$ to $E$ must visit $A$ or $D$. Via $A$ it is too long by $BAE$. Avoiding $A$, it must reach $D$ before entering the opposite side. If $BD$ is absent, the route must go by $C$, so it costs at least $BCDE$. Hence $BD$ is forced. Likewise $CDF$ rules out going through $D$ for the third demand, and $CBAF$ forces $CA$. These edges cross. Thus $d(S)\ge M$.
+
+\textbf{Converse reduction.} For six sites in general position with $d(S)>\sqrt2$, the certificate shows that all are extreme and some cyclic labeling has every listed ratio at least $d(S)$. Thus $M=d(S)$ for that labeling. We give the details of the finite test here and in Section 3.
+
+\textbf{Order types.} Rotate to distinct abscissae and sort. For any four indices $a<b<c<d$ the orientations of $abc,abd,acd,bcd$ change sign at most once. Indeed let $u,v,w$ be consecutive slopes. For monotone slopes all signs agree. If $v$ is largest, the first and last signs are positive and negative. A negative second sign means the weighted mean of $v,w$ is below $u$, forcing $w<u$ and a negative third sign. Reverse for a minimum. Enumerating sign assignments with these necessary tests gives 8, 62 and 908 tables for 4, 5 and 6 sites.
+
+In \texttt{orders.py}, choose an extreme site as 0 and order remaining rays from 0 in an open semicircle. The number of earlier rays is determined by orientation signs. Try either reflection, verify all signs $[0ij]>0$ for $0<i<j$, and canonicalize by the largest string of remaining signs. The three sizes give 2, 3 and 16 representatives. Deduplication preserves all orientations up to simultaneous reversal.
+
+\textbf{Graph coverage.} On each type, alternating sides at both segments determine crossings. Recursively include or exclude candidate edges, discarding conflicting edges on inclusion. An edge with no remaining conflict must be included. A final set must block every omitted edge. This covers all maximal plane graphs, which suffice since adding edges cannot increase distance. Each true maximal graph is connected by triangulation. Enumerate induced simple paths for each missing pair. A shortest path of minimum edge count is induced by the triangle inequality.
+\newpage
+If $d(S)\ge s>\sqrt2$, every maximal graph has a missing pair for which all these paths have ratio at least $s$. Call such paths bad. Mark all their same-endpoint supersequences as bad by the triangle inequality. Pick a graph not yet covered by a fully marked choice and branch on all its missing pairs. The mask of marked paths determines the constraints. A branch may stop if an angle contradiction is found or the mask contains one of the listed patterns up to a sign-preserving permutation or reflection. The verifier rejects any unaccounted terminal mask.
+
+\section*{3. Turning angles and exclusion certificates}
+Use quarter turns as angle units. Let $\theta_{ij}$ denote the lifted direction for $i<j$. Set the rays from 0 in increasing order in a common interval of width less than 2. For $0<i<j$, vector addition gives $\theta_{0j}<\theta_{ij}<\theta_{0i}+2$. At $y>0$ the rays to larger indices occur before the ray to 0, and rays to smaller positive indices after it, within the two adjacent open half-turns. Reverse an edge by adding 2. For a pair of outgoing rays in opposite halves the order is known, and the orientation sign selects whether to shift the difference by a full turn to obtain the principal angle in $(-2,2)$. Subtract twice its sign to get the path turn.
+
+All resulting direction constraints are strict difference bounds. On paths turning consistently one way, turns telescope up to known offsets. A total turn of magnitude at most 1 places the edges in a right-angle cone. Projection on its bisector then gives ratio at most $\sqrt2$. Thus a bad path with such consistent turns imposes a further strict bound. If $U_{ij}$ bounds $\theta_j-\theta_i$, close under addition and minimum. Adding a strict bound $w$ from $i$ to $j$ contradicts $U_{ji}+w\le0$, and otherwise updates each entry to
+$\min(U_{ab},U_{ai}+w+U_{jb})$.
+
+The coverage check closes all 4- and 5-site cases. A square requires $\sqrt2$ since both diagonals cannot be present. Two and three sites are immediate, splitting collinear edges. For six sites the table \texttt{cases.json} leaves 57 bad-path patterns. The 38 nonconvex patterns fail the angular tests, including a pairwise cone test. If all edge directions in a path have circular pair distances at most 1, place one at zero and the rest in $[-1,1]$. The extreme difference is at most 2 and therefore equals the shorter circular distance, hence is at most 1.
+
+For 18 of the 19 convex cases \texttt{angular.json.xz} supplies trees with 482 leaves. In the one remaining case rotate labels by $i\mapsto i-1\bmod6$. Deleting supersequences leaves exactly $\mathcal P$, checked by \texttt{critical} in \texttt{root6.py}. For this case \texttt{last.json.xz} localizes possible equality in Section 5.
+\newpage
+\textbf{Integer inequalities.} The checker \texttt{weights.py} uses thresholds $1.414213562<\sqrt2$ for the 18 exclusions and $1.41973508956576<T$ for localizing the last case. Rotate a reference edge to the positive horizontal. Bisect direction differences relative to it at dyadic cuts of denominator $2^{42}$ and cover both closed children. These are bounds on continuous variables. Write $d_e=p_j-p_i$ and $L_e=|d_e|$ for oriented edges. Each exclusion leaf combines valid inequalities with nonnegative integer multipliers:
+\begin{itemize}
+\item Triangle inequalities, positivity, and that the lengths of two crossing segments sum to at least either sum of opposite sides, by splitting at the crossing.
+\item The threshold times a bad path's direct length is at most the sum of its edge lengths.
+\item In a direction sector with center $\mu$ and half-width $\alpha\le 90^\circ$, $\cos(\alpha)L_e\le(\cos\mu,\sin\mu)\cdot d_e$.
+\item For integral $a,b$, $(a,b)\cdot d_e\le\lceil\sqrt{a^2+b^2}\rceil L_e$.
+\end{itemize}
+Trigonometric bounds use quadrant symmetry and the half-angle identity down to exact axis values. Integer square roots round outward at scale $10^{90}$, then values are enclosed at $10^{34}$. Rounding both projection coefficients down is compensated by subtracting both interval widths from the length coefficient, since each coordinate of $d_e$ has magnitude at most $L_e$.
+
+After summation translate the reference tail to zero and substitute $(L_{\rm ref},0)$ at its head. Bound each remaining position term from below by minus the rounded-up norm of its coefficient times its distance from the reference tail. Acceptance requires all resulting length coefficients nonnegative and some positive in an expression required to be nonpositive. Distinctness makes this impossible.
+
+\section*{4. The algebraic number and the lower witness}
+Define
+\begin{align*}
+H(t,b)&=(2t+(t-1)b)^2-t^2[2(t^2-1)+(t^2+2t^3+1)b^2],\\
+P(t,b)&=H(t,b)^2-4t^4(t^2-1)^2(1-b^2)(1-t^2b^2).
+\end{align*}
+Let $I$ be the closed decimal bracket on page 1 and $J=[.08,.13]$. Define $(T,b_*)$ by $P=P_b=0$ on $I\times J$. For existence and uniqueness \texttt{root6.py} checks $H>0$, $P_{bb}<-100$ and $P_t<0$ throughout using outward integer intervals at scale $10^{52}$.
+\newpage
+With $b_0=.105913127475998229575$, $P_b$ has positive and negative signs respectively at $b_0\pm10^{-18}$ in increasing order of the two arguments. Thus the unique maximum over $J$ lies between them for every $t\in I$. Its value decreases strictly and continuously in $t$. At the left endpoint $P(t,b_0)>0$, and at the right endpoint $P(t,b_0)+P_b(t,b_0)^2/200<0$. The latter bounds the maximum from above by the second derivative test with curvature bounded above by $-100$. Thus the specified solution exists and is unique. At $t=T$, $P(T,b)\le0$ throughout $J$ with equality only at $b_*$.
+
+Put $A=(1,0), D=(-1,0)$. For $b\in J$ take
+\begin{align*}
+B_b&=(Tb,\sqrt{(T^2-1)(1-b^2)}),&
+C_b&=(-B_{b,x},B_{b,y}),\\
+E_b&=(-T^2 b,-\sqrt{(T^2-1)(1-T^2b^2)}),&
+F_b&=(-E_{b,x},E_{b,y}).
+\end{align*}
+These four sites lie on the ellipse with foci $A,D$ and semimajor axis $T$. The first four paths in $\mathcal P$ have length $2T$. The last four each have length $2T+(T-1)b$ and equal direct distance $|B_b E_b|$. For example $|AB_b|=T-b$ and $|AE_b|=T+Tb$. Squared path length minus squared target length for the last four equals
+\[
+ H(T,b)-2T^2(T^2-1)\sqrt{(1-b^2)(1-T^2b^2)}.
+\]
+Since $H>0$, its sign equals that of $P(T,b)$. Each of the eight excesses is thus nonpositive, with all zero at $b_*$ only. Strict convexity at $b_*$ is checked by all 20 orientation signs. Section 2 proves the lower bound.
+
+\section*{5. Localizing and proving equality}
+For a general-position input with $d(S)\ge T$ use the labeling in Section 2, with $B,C$ above the horizontal axis. Normalize $A,D$ as above. The last tree has 4,105 exclusion leaves and 61 leaves localizing the eight free coordinates to a common closed box $Q$. Its center is enclosed using the reference family with $t\in I$, $|b-b_0|\le10^{-18}$, then each of the eight intervals is enlarged at each end by .003. For site $i$ let $\alpha$ be the direction of $Ai$, and $\beta$ the direction of the edge joining $i,D$ in increasing label order, both relative to $AD$. Intersect the rays using
+\[
+ \lambda=2\sin\beta/\sin(\beta-\alpha),\qquad
+ p_i=(1-\lambda\cos\alpha,-\lambda\sin\alpha).
+\]
+Reversing $\beta$ negates both sines. In \texttt{outer6.py} the denominator must exclude zero, trigonometric ranges include interior extrema and all coordinates must be in $Q$.
+\newpage
+For a configuration $X$ in $Q$ put $b=(B_x-C_x)/(2T)$. Interval arithmetic places $b$ in $J$. The corresponding symmetric reference $X_b$ has the same horizontal difference. Thus $X-X_b$ has seven degrees of freedom, represented by $v$ consisting of the common horizontal shift of $B,C$, their two vertical shifts and the four shifts of $E,F$.
+
+For each path define $f_p$ to be path length minus $T$ times direct distance. The average Jacobian $N$ on the segment from $X_b$ to $X$ gives
+\[
+ f(X)-f(X_b)=Nv.
+\]
+Each edge-length derivative at an endpoint is the unit vector pointing to it from the opposite endpoint. The checker takes the box hull of $Q$ and its possible reference configurations and encloses every entry separately, thus covering averaged derivatives. Write $J_0=[N\ \mathbf1]$. For an approximate rational inverse $R$, put $w_0^t=e_8^t R$ and bound $|I_8-J_0 R|$ entrywise by $D'$. The checker verifies eight strict inequalities
+\[
+ \sum_i(|(w_0)_i|+h_i)D'_{ij}<h_j<(w_0)_j,\quad h_i>0.
+\]
+The row-vector map $w^t\mapsto w_0^t+w^t(I_8-J_0R)$ is a strict contraction in the weighted maximum norm with weights $h_i$. It maps the box centered at $w_0$ of half-widths $h_i$ into its interior. Consequently $J_0R$ is invertible and the fixed row is the strictly positive last row of $J_0^{-1}$.
+
+Now $f(X)\ge0$ componentwise whereas $f(X_b)\le0$. Since $w^t N=0$, their difference must vanish in every component. Hence $b=b_*$, and full column rank gives $v=0$. This proves the upper bound and uniqueness for general position.
+
+\textbf{Degeneracies.} For distinct sites the optimum varies continuously. A fixed legal graph remains legal under sufficiently small perturbations. Conversely, take a subsequence on which the optimizing graph stays combinatorially fixed. At the limit it has no proper transverse crossings. Subdivide its edges at intervening sites and merge overlapping subsegments. Each route survives at the limiting cost, giving the reverse inequality. If a degenerate set attained $T$, perturb to general position. Eventually the values exceed $1.41973508956576$, so the same final tree localizes the configurations to $Q$. Pass to a subsequence with fixed labeling. The limiting pair $A,D$ remains distinct, so the normalized limit still lies in $Q$ and all eight ratios are at least $T$. The same equality argument forces the strictly convex witness, a contradiction.
+
+\textbf{Context.} [1] Fekete, Keldenich and Perk, \href{https://arxiv.org/abs/2502.18189}{Exact Algorithms for Minimum Dilation Triangulation}. [2] Dumitrescu and Ghosh, \href{https://arxiv.org/abs/1509.07181}{Lower bounds on the dilation of plane spanners}.
+
+\textbf{Disclosure.} MercuryOM selected and guided the research, gathered references and undertook personal mathematical reasoning. OpenAI Codex substantially generated the proofs, programs, experiments and writing. The exact certificate and the accompanying hand argument both require scrutiny.
+\end{document}
+

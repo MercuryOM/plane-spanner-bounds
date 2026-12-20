@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+\hypersetup{pdfauthor={MercuryOM},pdftitle={Plane spanners on regular polygons},hidelinks}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\delta}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Plane spanners on regular polygons}\\[5pt]
+{\large A sharp 499-site certificate and a uniform construction}\\[8pt]
+MercuryOM \quad $\cdot$ \quad 20 December 2026 \quad $\cdot$ \quad Research preprint v1
+\end{center}
+\section*{1. Results and scope}
+For a set $P$ of finitely many distinct planar points let $\dd(P)$ be the smallest stretch of a connected plane straight-line graph with vertex set $P$. An edge cannot pass through a third vertex. The stretch of a graph is the maximum, over distinct vertices, of shortest-path length divided by Euclidean distance. Edge costs are Euclidean. Write $d_n$ for the value on a regular $n$-gon, $R=\sup_{n\ge3}d_n$, and $\Delta=\sup_P \dd(P)$ over point sets of size at least two.
+
+\textbf{Theorem 1.} With the finite computations specified in Sections 2--4,
+\[
+ 1.44406110935205 < d_{499}=\sec(128\pi/499)
+ \le R\le 1.4462,\qquad \Delta\ge d_{499}.
+\]
+The upper endpoint applies only to regular polygons. We also obtain an upper bound of $1.4461$ for their limit and a comparison for nonuniform samples of a circle. We do not identify $\Delta$ or show that the circle attains it.
+
+Fekete, Keldenich and Perk [1] obtained a lower bound $1.44116645381$ using an 84-gon. Sattari and Izadi [2] obtained a uniform upper bound $1.4482$ for regular polygons. The bounds here tighten these specific comparisons. No claim of exhaustive priority is made. The existence of the regular-polygon limit was already attributed to Pilatte by Galant [3].
+
+\begin{center}
+\includegraphics[width=.46\linewidth]{witness.pdf}\\
+The upper witness. The highlighted route joins vertices 62 and 318 via 190.\\
+For that pair the two edges have the same length. The graph has 995 edges.
+\end{center}
+\textbf{Proof model.} The arguments combine geometry and integer computations. The accompanying sources and proof data are required for the finite claims. There is no claim of full formal verification or external peer review.
+\newpage
+\section*{2. Lower certificate for 499 points}
+Work at radius $1/2$ and number vertices cyclically from 0. Put $n=499$, $D_j=\sin(\pi j/n)$ for $0\le j\le n$. The target $t=2D_{128}/D_{243}$ equals the stated secant by $D_{243}=D_{256}$. Suppose a graph has stretch strictly below $t$. Completing faces to triangles preserves the strict bound. A face containing the center cuts the boundary into positive gaps $a,b,c$ of sum $n$, each at most 249. Otherwise the three corners lie in an open semicircle. Rotation and reflection suffice to order all three gaps. The verifier enumerates all 5,250 ordered possibilities with $a\ge b\ge c$. All remaining edges lie in the three closed sectors between consecutive central corners $0,a,a+b,n=0$.
+
+At scale $S=10^{12}$ in units of $D_{128}$, use integers $w_j\le SD_j/D_{128}$ and $L_j\ge\lceil 2SD_j/D_{243}\rceil-1$. An integer lower estimate strictly above $L_j$ rules out a strictly better route. At the critical indices set $w_{128}=S$ and $L_{243}=2S-1$ exactly, including their reflections. The file \code{bounds.py} uses Machin's identity with 24 terms of each alternating arctangent series and the next-term remainder. It bounds sine at a lower angle by the degree 23 and 25 partial sums and adds the angle uncertainty to the upper estimate. Reflection reduces the arguments to $[0,\pi/2]$. All arithmetic in building this table is rational. The same enclosures give $t<1.44406110935206$.
+
+\textbf{Checker invariant.} At each node, the allowed edges contain every edge of any surviving triangulation in that branch. Allowing mutually crossing candidates only makes lower bounds more conservative. The little-endian 16-bit proof stream starts with $n$, gives $a,b$ before each tree, and ends with 65535. Here are the rules, numbered as in \code{check.cpp}.
+
+\textbf{0. Direct separation.} For two consecutive sectors of widths $l,r$, choose interior points at distances $i,j$ in boundary steps from the common corner. A path through it costs at least $D_i+D_j$. Any avoiding path must visit the two other corners in sequence, costing at least $D_{l-i}+D_{n-l-r}+D_{r-j}$. If both rounded lower bounds exceed $L_{i+j}$ the root is impossible.
+
+\textbf{1. Distance obstruction.} For each central vertex $z$, assign labels $f_z(z)=0$ with $|f_z(u)-f_z(v)|\le w_{|u-v|}$ on every allowed edge. These inequalities are checked after shortest-path computation. Summing along paths verifies the labels as lower bounds. If $x,y$ are in different open sectors or one is central, every path touches a central corner. Thus
+\[
+ H(x,y)=\min_z\{f_z(x)+f_z(y)\}
+\]
+is a lower estimate. If it exceeds $L_{|x-y|}$ we close the branch. Deletions preserve validity.
+\newpage
+\textbf{2. Conditional deletion.} Assume the chord $uv$ with unwrapped indices $u<x<v$ is present and $y$ lies outside the closed subarc $[u,v]$. Every $xy$ route must visit $u$ or $v$. For either choice $e$ of that first endpoint the length is at least $w_{|x-e|}+H(e,y)$ when the sector condition of Rule 1 holds for $e,y$. The first summand uses the direct Euclidean distance. If both tests exclude a strict improvement we may delete $uv$. The verifier identifies $n$ with 0 in path tests.
+
+\textbf{3. Triangulability.} For an allowed base $[i,j]$ with $j>i+1$ a triangle adjacent on its interval side requires some $i<k<j$ with both child bases $[i,k],[k,j]$ viable. Propagate this necessary test from smaller intervals to larger ones. Failure at a sector root closes the branch. Starting with all roots, mark all children of every viable split and discard unmarked intervals. The sweep visits a parent before its children in this second pass. No realized triangulation is removed.
+
+\textbf{4. Branching.} A root base is mandatory. From a mandatory base with a unique possible split both children are mandatory. For a mandatory base with two or more possible splits, partition their ordered list into two nonempty consecutive halves and verify both. Within the base, a proper subinterval containing every split in a half strictly inside cannot appear in that child. Indeed, choosing any such split would require that subinterval to lie in one of its two children. Each branch inherits a separate copy of the parent state.
+
+\textbf{Finite coverage.} Each tree must terminate in Rule 0, 1 or 3. Our replay counted 2,424 direct failures, 566 distance failures, 2,397 infeasible decompositions and 137 binary branches. This gives $5{,}250+137=5{,}387$ leaves. The 14,520,931 edge deletions use 4,318 batches of labels. The largest path label is capped at $10^{13}$ and the sums fit signed 64-bit integers. The checker rejects unexpected end of file and trailing data. A second checker, \code{recheck.cpp}, uses queue relaxation and bit-set interval propagation, with the same certificate and rational chord table.
+
+\section*{3. Matching construction}
+The lists \code{K1,K2} in \code{Continuous/Search/Exact499.py} specify the neighbors of 190 on two boundary arms starting at 0 and 373, running in opposite directions. Connect consecutive selected neighbors by a chord and triangulate each intervening polygon by a fan from the first. The remaining sector closes with two fans meeting at 415. Use all boundary edges. The verifier tests for alternating endpoints and counts $2n-3$ edges.
+
+Round each cost up in the same units, keeping span 128 exact. Round each budget $2SD_j/D_{243}$ down, keeping span 243 exact. Integer shortest paths certify all 124,251 pairs. Only $62,318$ has zero recorded slack, with route $62,190,318$. Every other pair has at least 122,826 integer units of slack in this test. This proves feasibility at $t$, completing the equality.
+\newpage
+\section*{4. A uniform construction}
+Write $D(x)=\sin(\pi x)$, $J(x)=\pi x$ with arc coordinates in turns. From a vertex $B$ travel in opposite directions to $A,C$ through lengths $a,b$. Let $c=1-a-b$. Include the boundary and triangle $BAC$. Each of $a,b,c$ is at most $0.44$.
+
+On arm $BA$ with origin $B$ choose $0\le l\le r\le z\le a$. Join $B$ to all vertices of $[0,l]$ and $[r,z]$, $r$ to all vertices of $[l,r]$ and $A$ to all vertices of $[z,a]$. Repeat on $BC$ with independent cuts. On $AC$ measured from $A$, connect $A$ to $[0,p]$ and $C$ to $[p,c]$. Omit loops. Endpoint order excludes all crossings, also for coincident cuts.
+
+Set $h_0=D(a-z), f=h_0+J(z-r),g=f+D(r-l)$. The following bounds $U,V$ on travel to $A,B$ are realized or improved by the chords and boundary paths.
+\[
+\begin{array}{c|cc}
+x& U&V\\\hline
+{}[0,l]&g+J(l-x)&D(x)\\
+{}[l,r]& f+D(r-x)&\min(D(l)+J(x-l),D(r)+D(r-x))\\
+{}[r,z]& h_0+J(z-x)&D(x)\\
+{}[z,a]&D(a-x)&\min(D(z)+J(x-z),D(a)+D(a-x))
+\end{array}
+\]
+Also replace $U$ by $\min(U,V+D(a))$. Use $U',V'$ on $BC$. The bounds $P,Q$ to $A,C$ from a point $y$ on the third arm are
+\[
+(P,Q)=\begin{cases}
+ (D(y),D(c-p)+J(p-y))&y\le p,\\
+ (D(p)+J(y-p),D(c-y))&y\ge p.
+\end{cases}
+\]
+For pairs on one arm use the boundary since $J(s)/D(s)<1.411$ on $(0,0.44]$ by concavity and $\sin(0.44\pi)>0.98$. For cross pairs test
+\begin{align*}
+\min(V(x)+V'(y),U(x)+D(c)+U'(y))&\le t D(x+y),\\
+\min(U(x)+P(y),V(x)+D(b)+Q(y))&\le t D(a-x+y)
+\end{align*}
+and the reversed second test with $p$ replaced by $c-p$. A normalized separation in $[0,.4]\cup[.6,1]$ may use the boundary.
+
+\textbf{Verification.} In \code{fans.cpp}, split pairs of pieces into rectangles. Bound each numerator term separately by its largest endpoint value and take the better route. Sine concavity gives a lower bound from the smaller of the two denominator endpoints. Bisect the longer coordinate when inconclusive. Discrete children are disjoint integer intervals and continuous ones share the midpoint. Reject if still inconclusive at minimum width. Thus real-mode tests cover whole closed intervals.
+\newpage
+After reflection to half a turn, round arguments out on a $10^{-6}$ grid. With $3.14159265<\pi<3.14159266$, propagate lower and upper Taylor terms by directed integer division at scale $10^8$. Alternating sums through degrees 19 and 21 bound sine. Products of the scaled terms in the recurrence are below $4\cdot 10^{16}$. The continuous test uses
+\[
+ a=b=.373600,\quad p=.126400,\quad(l,r,z)=(.120800,.198650,.320300)
+\]
+on both sides at $t=1.4461$. It visits 50,432 nodes. For $5\le n<350000$ use nearest-integer cuts after multiplication by $n$, with $p$ in steps set to $\lfloor n/2\rfloor-a_{\rm steps}$. The 304 overrides in \code{anchors.txt} are checked by the same tests. The $1.4462$ test visits 7,516,389,414 nodes. For $n=3,4$ use the triangle or a square with one diagonal.
+
+For $n\ge350000$ move each continuous cut to the nearest vertex and interpolate monotonically between cuts. Displacement is at most $1/(2n)$ turns and cut order is preserved. For a pair farther than .44 turns in short-arc distance, its chord $d$ exceeds .98 and the original separation exceeds .4. Every term of the continuous route increases by at most $\pi/n$, and there are at most nine terms including the central chord. This counts the longer expression for each of the two arms, each with at most four terms. Actual boundary paths cost at most their arc. The original denominator differs by at most $\pi/n$, so
+\[
+ d_G/d\le1.4461+(9+1.4461)\pi/(.98n)<1.4461+34/n\le1.4462.
+\]
+The nearer pairs again use the boundary. Moving $B$ too gives the same argument with $1/n$ replaced by maximum circular gap $h\le .001$ turns for any cocircular sample.
+
+\section*{5. Stability for dense circle samples}
+Here is a direct comparison without a novelty claim for convergence. Let $P,Q$ have maximum gaps $h,k\le.001$ on the same circle. Each has dilation at most $\pi/2$ by the perimeter and at least $(1+\sqrt3)/2-\pi h$ for $P$ (replace $h$ by $k$ for $Q$). Indeed an edge of a center-containing face separates two arcs of sizes $s,1-s$ with $1/3\le s\le1/2$. Choose samples nearest the two arc midpoints. Every connecting route meets an endpoint of the separating edge, so costs at least $\sin(\pi s/2)+\cos(\pi s/2)-\pi h$. The denominator is at most one.
+
+Project an optimal graph of $Q$ onto $P$ by nearest circular position with consistent ties. This preserves cyclic order up to merging consecutive vertices, so no two projected chords cross. Remove loops and duplicates and add the perimeter.
+\newpage
+For $x,y$ in $P$ separated by at least .3 turns on the shorter side, $d=|xy|>.8$. Choose nearest $x',y'$ in $Q$. A shortest path after adding the perimeter has length $L\le\min(\pi/2,\dd(Q)(d+\pi k))$. Connecting $x,y$ to the projections of $x',y'$ costs at most $\pi(h+k)$ in total.
+
+Put $\eta=h^{1/3}$. At most $L/\eta$ edges have length at least $\eta$. Each such edge costs at most $\pi h$ extra after projection. Replace each remaining run of short edges by a perimeter path joining the projected ends. For $0\le u<\eta\le .1$, $\arcsin u\le u(1+\eta^2)$ by bounding its derivative. Thus each run incurs at most $\pi h$ plus $\eta^2$ times its length in extra cost. Summing gives
+\[
+ d_G(x,y)\le\dd(Q)d+(\pi^2/2+\pi)k+
+ \tfrac{\pi^2}{2}\eta^2+2\pi h+\pi^2 h/\eta.
+\]
+For nearer pairs the perimeter bound up to .3 turns is smaller than the coarse lower bound on $\dd(Q)$. Dividing by $d>.8$ in the far case gives in both cases
+\[
+ \dd(P)\le\dd(Q)+20h^{2/3}+11k.
+\]
+Exchanging the sets gives the Cauchy criterion for regular polygons. Letting $Q$ tend through regular polygons in both inequalities gives, for their limit $\Gamma$,
+\[
+ \Gamma-11h\le\dd(P)\le\Gamma+20h^{2/3},\qquad
+ (1+\sqrt3)/2\le\Gamma\le1.4461.
+\]
+A single finite polygon's lower bound cannot simply be transferred to $\Gamma$.
+
+\section*{References and provenance}
+[1] S. P. Fekete, P. Keldenich and M. Perk, \emph{Exact Algorithms for Minimum Dilation Triangulation}, SoCG 2025. \href{https://doi.org/10.4230/LIPIcs.SoCG.2025.48}{doi:10.4230/LIPIcs.SoCG.2025.48}. See also \href{https://arxiv.org/abs/2502.18189}{arXiv:2502.18189}, Appendix C, Conjecture 8.
+
+[2] Sattari and Izadi, \emph{An improved upper bound on dilation of regular polygons}, Computational Geometry (2019). \href{https://doi.org/10.1016/j.comgeo.2019.01.009}{doi:10.1016/j.comgeo.2019.01.009}.
+
+[3] D. Galant, \href{https://orbi.umons.ac.be/bitstream/20.500.12907/45419/1/Optimal\%20bounds\%20for\%20geometric\%20dilation\%20and\%20computer-assisted\%20proofs\%20-\%20Damien\%20Galant.pdf\#page=56}{\emph{Optimal bounds for geometric dilation and computer-assisted proofs}}, 2022, slides 55--56, crediting C. Pilatte (2019).
+
+MercuryOM selected the problem, guided the investigation, gathered background material and undertook personal mathematical reasoning. OpenAI Codex substantially generated the arguments, algorithms, experiments, verification programs and text. The computational checks include a separate replay implementation. Human peer review remains outstanding.
+\end{document}
+
+
+
+
