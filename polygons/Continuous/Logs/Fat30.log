@@ -1,0 +1,8 @@
+strictly negative f_x, Bernstein leaves 352
+label coefficient leaves 32768, grid 32, f range [-0.577551,0.577551]
+chart 0 ACCEPT calls 15264 bifurcations 6882 monotone 1499 direct 1146 centered 5737 contacts 0 depth 23
+chart 1 ACCEPT calls 975420 bifurcations 422218 monotone 130983 direct 6342 centered 415783 contacts 94 depth 54
+chart 2 ACCEPT calls 207294 bifurcations 83946 monotone 39401 direct 6396 centered 77487 contacts 64 depth 57
+chart 3 ACCEPT calls 719673 bifurcations 295130 monotone 129412 direct 5374 centered 289669 contacts 88 depth 52
+chart 4 ACCEPT calls 663046 bifurcations 272700 monotone 117645 direct 7842 centered 264795 contacts 64 depth 55
+ALL FIVE CLOSED

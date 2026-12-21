@@ -1,3 +1,25 @@
+# Optimal plane spanners
+
+MercuryOM · Research notes and reproducible finite bounds
+
+How much detour can always be avoided by choosing the edges freely? We use straight, noncrossing edges on the given sites, without extra vertices. **The exact worst-case optimum remains open.**
+
+## Can free choice beat Delaunay in the worst case?
+
+The [strict separation manuscript](polygons/Continuous/自由平面伸展图严格分离证明.md) proposes a **uniform positive gap** between the worst optimal plane stretch and the [Delaunay constant U](https://github.com/MercuryOM/delaunay-stretch). This is an unreviewed proof proposal. It supplies no explicit numerical gap. Lean verification of the Delaunay inputs does not cover the new argument. The [finite checks](polygons/Continuous/Theory/RibbonAudit.py) only test selected cases.
+
+## A small counterexample you can check
+
+On eight sites, forcing a particular nearest-neighbor edge raises the optimum from about 1.413917 to 1.415204. Run `python polygons/Continuous/Theory/Nearest8.py` from this directory to enumerate maximal graphs with and without the constraint.
+
+- [Larger nearest-neighbor constructions](polygons/Continuous/Theory/48-最优图可以舍弃几乎全部最近邻边.md) and [splitting a site](polygons/Continuous/Theory/47-一次拆点严格越过统一转角峰值.md) are further manuscript claims.
+- [Minimum-angle case](polygons/Continuous/Theory/Fat30/README.md) includes a separate checker.
+- [Selected technical notes](polygons/Continuous/Theory) are in Chinese. Numbering follows the working notebooks. Download the [interactive diagram](polygons/Continuous/极限轨道.html) to view locally.
+
+These additions are AI-assisted research drafts, outside the original v1 review and citation scope. No peer review or priority claim is implied. The [original overview](README-v1.md) is preserved below. The root checksums cover the current snapshot.
+
+---
+
 # Plane spanner bounds and the six-site extremum
 
 MercuryOM · v1 · 20 December 2026 · Two research preprints with executable certificates

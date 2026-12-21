@@ -1,0 +1,3 @@
+seed 728462 cases 768 {'single-apex': 154, 'accepted': 768, 'deleted-rungs': 17142, 'endpoint-pairs': 560026, 'faces-checked': 34271, 'reflex-boundary': 24}
+replay digest 4d24ba625490b119ad0839626cf04e4d5373896b089e64f171c3ac3ee499c617
+finite witness tests passed; no continuum certification
