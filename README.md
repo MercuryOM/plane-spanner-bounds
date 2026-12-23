@@ -4,6 +4,8 @@ MercuryOM · Research notes and reproducible finite bounds
 
 How much detour can always be avoided by choosing the edges freely? We use straight, noncrossing edges on the given sites, without extra vertices. **The exact worst-case optimum remains open.**
 
+**Reading guide.** For the two original preprints and their certificates, start with [the v1 results](#plane-spanner-bounds-and-the-six-site-extremum). The strict separation argument below is a later research draft. The finite certificates do not establish that argument.
+
 ## Can free choice beat Delaunay in the worst case?
 
 The [strict separation manuscript](polygons/Continuous/自由平面伸展图严格分离证明.md) proposes a **uniform positive gap** between the worst optimal plane stretch and the [Delaunay constant U](https://github.com/MercuryOM/delaunay-stretch). This is an unreviewed proof proposal. It supplies no explicit numerical gap. Lean verification of the Delaunay inputs does not cover the new argument. The [finite checks](polygons/Continuous/Theory/RibbonAudit.py) only test selected cases.
