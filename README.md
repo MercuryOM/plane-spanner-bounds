@@ -1,3 +1,15 @@
+# A 42-site lower bound for optimal plane spanners
+
+**MercuryOM · Research candidate · Not peer reviewed**
+
+The new witness gives a proposed lower bound strictly above 1.44537319606880949. Run python -B verify42.py for the finite certificate. The accompanying geometric arguments need separate review.
+
+[Proof notes and supporting materials](points42/) in Chinese. References to earlier internal experiments may point outside this snapshot. No priority claim. AI systems contributed substantially to discovery, proofs, code, drafting and checks. Original work © MercuryOM. All rights reserved.
+
+---
+
+## Earlier work
+
 # Optimal plane spanners
 
 MercuryOM · Research notes and reproducible finite bounds
@@ -58,4 +70,3 @@ Read [the review record](REVIEW.md) for outputs, limitations and references. The
 MercuryOM selected the questions, guided the research, gathered background materials and undertook personal mathematical reasoning. OpenAI Codex generated substantial parts of the constructions, proofs, code, checks and exposition. A separate Codex session reviewed the proof interfaces, reran the supplied checks and wrote additional checks. This is internal computational review. Neither paper has received external peer review or end-to-end formal verification.
 
 Please report any error with the paper section, input and smallest reproducible failure. [Rights](RIGHTS.txt) · [File hashes](SHA256SUMS)
-

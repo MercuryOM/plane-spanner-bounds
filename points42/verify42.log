@@ -1,0 +1,17 @@
+n, hull, interior, pairs 42 23 19 861
+crossing counts {'proper': 108241, 'angle': 3105, 'near_only': 214}
+plane upper edges 100 sole possible tie (2, 21)
+total records, leaves, merges 23690 3667 20023
+queries, long, number of sites used 96 86 42
+queries below .949 diameter [(0, 17), (0, 25), (2, 23), (2, 31), (8, 21), (9, 27), (9, 39), (19, 20), (23, 32), (28, 30)]
+squares 79395033224216442065 435143519199356616980 6613544923730995442 63003656197362473073 denominator square 776624975298112388552
+strict lower, width 1e-35 1.44537319606880949147073482061546068
+PASS including five negative controls
+subset proof.gz 26103 3847 22256 85 [(0, 17), (8, 21)]
+subset plane.gz 35353 4580 30773 87 [(8, 21)]
+long pairs 128
+deletion plane long only edges 100 crossings 0 strict upper x1e13 14453521459387
+deletion plane long plus (0,17) edges 100 crossings 0 strict upper x1e13 14453521459387
+deletion relaxed without (0, 17) edges 114 crossings 33 strict upper x1e13 14453731934342
+deletion relaxed without (8, 21) edges 112 crossings 18 strict upper x1e13 14453521459387
+PASS both short-demand tests

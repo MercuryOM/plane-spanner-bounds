@@ -1,0 +1,4 @@
+obstructed stations 10 edges 4 cross 2 aux 2 vertices 14 counts {'short-source': 1} max charged ratio (display) 1.0119166017874563
+ladder stations 56 edges 19 cross 18 aux 0 vertices 74 counts {'passenger': 18} max charged ratio (display) 1.0021153430358902
+fan stations 17 edges 8 cross 28 aux 8 vertices 81 counts {} max charged ratio (display) 1.0000246630359688
+unequal stations 5 edges 2 cross 1 aux 1 vertices 7 counts {'passenger': 1} max charged ratio (display) 1.0008333333333332
