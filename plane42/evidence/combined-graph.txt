@@ -1,0 +1,19 @@
+sha256 e9af5fe7e8204ec34a4fcb22740531f84c5266032b87015f1addf22375b9a839
+{'exporter': {'name': 'lean4export', 'version': '3.2.0'}, 'format': {'version': '3.2.0'}, 'lean': {'githash': '4b0b4e960f459d46bcc702df65fcda065cba602f', 'version': '4.38.0-rc1'}}
+records 46215 Counter({'thm': 41798, 'def': 3905, 'inductive': 503, 'quot': 4, 'axiom': 3, 'opaque': 2}) all axiom records ['Classical.choice', 'Quot.sound', 'propext'] opaque ['String.Internal.append', 'Lean.opaqueId']
+R42.L.bottleneck 44376 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.digits 11717 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.exact_maximal 46644 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.exact_mixed 45856 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.exact_plane 45857 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.lower 44380 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.plane_lower 44386 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.radicals 11562 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.result42 45970 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.strictH 13198 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.unique_route 44407 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+Audit42.fromOriginal 44409 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+Audit42.shifted 44435 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+Audit42.general 44537 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+Audit42.witness 44458 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+PASS explicit reference graph

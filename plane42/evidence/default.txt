@@ -1,0 +1,4 @@
+START leanchecker-paranoid ac3ea694325e9814b0374daa291666eac49c6826d9ad9cf0068ddb906ce82770 --from-export 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a
+EXIT leanchecker-paranoid 0 329.59 Lean default kernel accepts the solution
+
+PASS 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a

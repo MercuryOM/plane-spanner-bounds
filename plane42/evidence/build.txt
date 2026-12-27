@@ -1,0 +1,48 @@
+Lean (version 4.38.0-rc1, x86_64-w64-windows-gnu, commit 4b0b4e960f459d46bcc702df65fcda065cba602f, Release) dcc9d64914cd4a9fa844f6ae90d40501befae98e99d7c0cd0b52c318a851c29e
+OK gen.log 27.91
+OK witness.log 0.59
+Regenerated 28 modules from scratch. 40 source texts match, modulo newlines.
+OK RCheck.log 1.75
+OK RData.log 2.27
+OK RTest.log 2.12
+OK RGeneric.log 5.86
+OK RBase.log 10.21
+OK RNear.log 11.38
+OK RGeometry.log 10.97
+OK RWitness.log 18.39
+OK RCut0.log 21.4
+OK RCut2.log 19.08
+OK RCut1.log 22.5
+OK RLeaf00.log 44.62
+OK RLogic.log 2.48
+OK RCut3.log 19.66
+OK RCut4.log 23.45
+OK RCut5.log 23.02
+OK RPoints.log 10.48
+OK RMixed.log 10.92
+OK RLeaf01.log 39.43
+OK RPay.log 21.25
+OK RLeaf02.log 37.48
+OK RLeaf03.log 36.93
+OK RDigits.log 9.43
+OK RUpper.log 7.94
+OK RRun.log 13.24
+OK RLeaf04.log 33.22
+OK RLeaf05.log 27.16
+OK RLeaf06.log 27.46
+OK RLeaf07.log 29.8
+OK RLeaf08.log 32.3
+OK RLeaf09.log 32.79
+OK RLeaf10.log 31.47
+OK RLeaf11.log 32.57
+OK RDag0.log 17.4
+OK RDag1.log 38.62
+OK RDag2.log 89.93
+OK RDag3.log 17.87
+OK RDag4.log 16.61
+OK RDag5.log 17.74
+OK RResult.log 31.88
+PASS 40 40 byte matches
+leanexport 4acbbbf767ffbc743da4622147cb787700d6bd6863493b7587d33f104fbfc22e
+OK proof.ndjson 23.67
+export 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a matches archived export: True

@@ -1,0 +1,8 @@
+'R42.L.result42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.plane_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.exact_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.unique_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.radicals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.boundH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R42.L.strictH' depends on axioms: [propext, Classical.choice, Quot.sound]

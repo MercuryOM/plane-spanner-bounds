@@ -1,0 +1,19 @@
+START con-ron b7a33a5972c733206a86c5b2ccab8ba89aa0a654e34a5d27bf0ab1c1736ba0c5 --verified --jobs=3 --progress=30s 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a
+START con-leche 6f2a1dbb36fa7364b4292801b63727fa488a76ed7188b2732b995868f67a1675 --verified --jobs=3 --progress=30s 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a
+EXIT con-ron 0 79.75 ndjson
+con-ron: parse done: 46146 fold records — the file's 46145, 1 built-in prelude records synthesised; store 1770510 expression, 250 level, 113248 name nodes t=0.704s (parse 0.704s)
+con-ron: checking: 46146 declarations on 3 workers t=0.704s
+con-ron: check 21341 (46%) t=30.708s
+con-ron: check 35830 (77%) t=60.720s
+con-ron: check done: 46146 declarations t=79.472s (check 78.768s)
+con-ron: done: parse 0.704s, check 78.768s, 3 workers t=79.472s
+con-ron: accepted 46145 declarations (--verified)
+
+EXIT con-leche 0 151.63 n-leche: check done: 46146 declarations t=151.3s (check 149.9s)
+con-leche: done: parse 1.4s, check 149.9s, 3 workers t=151.3s
+con-leche: stats: phases: parse 1.4s (index 0.0s), check 149.9s
+con-leche: stats: check pool: 149.948s wall, 3 workers, 46146 records, busy 432.748s (96.1%); tail 8.486s after the last start, 3 busy then, 8.487s worker-time in it (33.3%)
+con-leche: stats: slowest checks: 13.042s theorem R42.L.flat_ok._proof_1_1 (#46072)
+con-leche: accepted 46145 declarations (--verified)
+
+PASS 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a

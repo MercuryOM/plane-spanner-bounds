@@ -1,0 +1,15 @@
+replace R42.L.price_ok value 1412151 with expr 1 (Nat)
+negative file e6edb9bd26dbbcb841d3735cb4aaba657a06b20a7787a2da17deb6857febf291
+con-ron exit 1 seconds 105.8 con-ron: rejected: type mismatch in theorem [at theorem R42.L.price_ok, fold position 43392] (--verified) t=105.064s
+
+con-leche exit 1 seconds 202.7 con-leche: stats: phases: parse 1.6s (index 0.0s), check 200.7s
+con-leche: stats: check pool: 200.727s wall, 2 workers, 43393 records, busy 401.254s (99.9%); tail 0.149s after the last start, 2 busy then, 0.147s worker-time in it (49.1%)
+con-leche: invalid: type mismatch in theorem R42.L.price_ok [at theorem R42.L.price_ok, fold position 43392] (--verified) t=202.3s
+
+leanchecker-paranoid exit 1 seconds 327.0 Lean default kernel rejects the solution: while replaying declaration 'R42.L.price_ok':
+(kernel) declaration type mismatch, 'R42.L.price_ok' has type
+  Type
+but it is expected to have type
+  Eq.{1} Bool R42.L.prices Bool.true
+
+PASS negative

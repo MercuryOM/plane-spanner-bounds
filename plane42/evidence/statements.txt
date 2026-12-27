@@ -1,0 +1,61 @@
+'Audit42.fromOriginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit42.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Audit42.Uniform : ℝ → Prop :=
+fun t => ∀ (n : ℕ) (S : Fin n → Pt), Simple S → ∃ G, Plane S G ∧ Bound S G t
+def Audit42.P : V → Pt :=
+fun i => (↑(X1 ↑i), ↑(Y1 ↑i))
+structure R42.Plane {n : ℕ} (P : Fin n → Pt) (G : Graph n) : Prop
+number of parameters: 3
+fields:
+  R42.Plane.symm : ∀ {i j : Fin n}, G i j → G j i
+  R42.Plane.irr : ∀ (i : Fin n), ¬G i i
+  R42.Plane.free : ∀ {i j k l : Fin n}, G i j → G k l → i ≠ k ∨ j ≠ l → i ≠ l ∨ j ≠ k → ¬Meet (P i) (P j) (P k) (P l)
+constructor:
+  R42.Plane.mk {n : ℕ} {P : Fin n → Pt} {G : Graph n} (symm : ∀ {i j : Fin n}, G i j → G j i)
+    (irr : ∀ (i : Fin n), ¬G i i)
+    (free : ∀ {i j k l : Fin n}, G i j → G k l → i ≠ k ∨ j ≠ l → i ≠ l ∨ j ≠ k → ¬Meet (P i) (P j) (P k) (P l)) :
+    Plane P G
+inductive R42.Walk : {n : ℕ} → (Fin n → Pt) → Graph n → Fin n → Fin n → ℝ → Prop
+number of parameters: 3
+constructors:
+R42.Walk.stay : ∀ {n : ℕ} {P : Fin n → Pt} {G : Graph n} (i : Fin n), Walk P G i i 0
+R42.Walk.step : ∀ {n : ℕ} {P : Fin n → Pt} {G : Graph n} {i j : Fin n}, G i j → Walk P G i j (dst (P i) (P j))
+R42.Walk.join : ∀ {n : ℕ} {P : Fin n → Pt} {G : Graph n} {i j k : Fin n} {x y : ℝ},
+  Walk P G i j x → Walk P G j k y → Walk P G i k (x + y)
+def R42.Bound : {n : ℕ} → (Fin n → Pt) → Graph n → ℝ → Prop :=
+fun {n} P G r => ∀ (i j : Fin n), Route P G i j (r * dst (P i) (P j))
+def R42.L.Legal : Net → Prop :=
+fun G =>
+  (∀ {i j : Idx}, G i j → G j i) ∧
+    (∀ (i : Idx), ¬G i i) ∧
+      ∀ {a b i j : Idx},
+        G a b →
+          G i j →
+            a ≠ i ∨ b ≠ j →
+              a ≠ j ∨ b ≠ i →
+                ∀ (s t : ℝ),
+                  0 < s →
+                    s < 1 →
+                      0 < t →
+                        t < 1 →
+                          mix (Z a) (Z b) s = mix (Z i) (Z j) t →
+                            2500 * det (Z a) (Z b) (Z i) (Z j) ^ 2 ≤ 81 * dst (Z a) (Z b) ^ 2 * dst (Z i) (Z j) ^ 2 ∨
+                              ∃ k,
+                                400000000 * dst (mix (Z a) (Z b) s) (Z k) ^ 2 ≤
+                                  max (dst (Z a) (Z b) ^ 2) (dst (Z i) (Z j) ^ 2)
+result42 : Simple Z ∧
+  IsLeast {r | ∃ G, Plane Z G ∧ Bound Z G r} R ∧
+    IsLeast {r | ∃ G, Legal G ∧ Bound Z G r} R ∧ lo < R ∧ R < lo + 1 / 10 ^ 35
+exact_maximal : IsLeast {r | Attains Z r} R
+@unique_route : ∀ {G : Net},
+  Legal G →
+    Bound Z G R →
+      Run G 2 21 [0, 19, 9, 21] total ∧
+        ∀ (l : List V) (x : ℝ), Run G 2 21 l x → x ≤ total → x = total ∧ l = [0, 19, 9, 21]
+radicals : R =
+  (√79395033224216442065 + √435143519199356616980 + √6613544923730995442 + √63003656197362473073) /
+    √776624975298112388552
+witness : ∃ S, Simple S ∧ ∀ (G : Graph 42) (t : ℝ), Plane S G → Bound S G t → 14453731960688094917 / 10 ^ 19 < t
+@general : ∀ {t : ℝ}, Uniform t → R < 14453731960688094917 / 10 ^ 19 ∧ 14453731960688094917 / 10 ^ 19 < t

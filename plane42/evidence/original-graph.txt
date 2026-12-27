@@ -1,0 +1,15 @@
+sha256 9e912e4f8073edfb98f680d587ae2e0ffca31c29629b1280abff55fa7e39b03a
+{'exporter': {'name': 'lean4export', 'version': '3.2.0'}, 'format': {'version': '3.2.0'}, 'lean': {'githash': '4b0b4e960f459d46bcc702df65fcda065cba602f', 'version': '4.38.0-rc1'}}
+records 46145 Counter({'thm': 41748, 'def': 3886, 'inductive': 502, 'quot': 4, 'axiom': 3, 'opaque': 2}) all axiom records ['Classical.choice', 'Quot.sound', 'propext'] opaque ['String.Internal.append', 'Lean.opaqueId']
+R42.L.bottleneck 44376 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.digits 11717 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.exact_maximal 46644 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.exact_mixed 45856 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.exact_plane 45857 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.lower 44380 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.plane_lower 44386 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.radicals 11562 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.result42 45970 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+R42.L.strictH 13198 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 0, 'c': 0, 'l': 0}
+R42.L.unique_route 44407 ['Classical.choice', 'Quot.sound', 'propext'] {'n': 23690, 'c': 691, 'l': 3667}
+PASS explicit reference graph

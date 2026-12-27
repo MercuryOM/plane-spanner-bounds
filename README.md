@@ -1,8 +1,37 @@
+# Exact plane stretch on 42 sites and a strict general lower bound
+
+**MercuryOM · v0.3-42-lean-candidate · Research preprint · Not peer reviewed**
+
+## Exact stretch for one 42-site set and a strict general lower bound
+
+For the supplied integer configuration, the optimal plane stretch equals
+R = 1.44537319606880949147073482061546068… .
+The proof also covers maximal plane graphs and a specified crossing relaxation.
+A separate Lean supplement shifts one site and proves that every universal
+plane-spanner bound exceeds 1.4453731960688094917. The exact universal
+constant remains open in this work.
+
+See the [Lean statements and reproduction guide](plane42/README.md)
+and [proof](plane42/PROOF.md). From the repository root run
+`python -I -B -S plane42/check.py` for the standalone integer checks.
+The earlier candidate and its broader computational experiments are in
+[points42](points42/). Its checker is `python -I -B -S points42/verify42.py`.
+
+These AI-assisted results are research candidates. The new checks are internal
+and do not extend the scope of the v1 review. No peer review or priority claim
+is implied.
+
+AI systems assisted proof development, programming, formalization, checking and writing. Original work © MercuryOM. All rights reserved.
+
+---
+
+## Earlier material
+
 # A 42-site lower bound for optimal plane spanners
 
 **MercuryOM · Research candidate · Not peer reviewed**
 
-The new witness gives a proposed lower bound strictly above 1.44537319606880949. Run python -B verify42.py for the finite certificate. The accompanying geometric arguments need separate review.
+The new witness gives a proposed lower bound strictly above 1.44537319606880949. Run python -B points42/verify42.py for the finite certificate. The accompanying geometric arguments need separate review.
 
 [Proof notes and supporting materials](points42/) in Chinese. References to earlier internal experiments may point outside this snapshot. No priority claim. AI systems contributed substantially to discovery, proofs, code, drafting and checks. Original work © MercuryOM. All rights reserved.
 

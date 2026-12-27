@@ -1,0 +1,7 @@
+name = "plane42"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c27054354a5b5b5c99b64672e14ffaab7d8ba28b"
